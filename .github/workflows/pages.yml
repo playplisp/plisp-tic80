@@ -1,0 +1,93 @@
+# Builds TIC-80 with p'lisp for the browser and publishes it to GitHub Pages.
+# Linux runner only: this is the one build this repository runs.
+name: Web build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EMSDK_VERSION: 7.0.1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the submodules the web build uses
+        run: >
+          git submodule update --init --depth 1
+          vendor/blip-buf vendor/giflib vendor/lua vendor/zlib vendor/zip vendor/argparse
+          vendor/libpng vendor/sdl2 vendor/naett vendor/jsmn vendor/clay vendor/sokol vendor/dlfcn vendor/dirent
+
+      - name: Install Ninja and the Rust wasm target
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ninja-build
+          rustup target add wasm32-unknown-emscripten
+
+      - name: Cache emsdk and cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            emsdk
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: web-${{ env.EMSDK_VERSION }}-${{ hashFiles('vendor/plisp-tic/Cargo.lock') }}
+
+      - name: Install emsdk
+        run: |
+          [ -d emsdk ] || git clone --depth 1 https://github.com/emscripten-core/emsdk.git
+          ./emsdk/emsdk install "$EMSDK_VERSION"
+          ./emsdk/emsdk activate "$EMSDK_VERSION"
+
+      - name: Make the demo cart
+        run: |
+          mkdir -p site
+          python3 web/mkcart.py demos/plispdemo.clj --dat build/assets/plispdemo.tic.dat --tic site/cart.tic
+          git diff --exit-code build/assets/plispdemo.tic.dat || { echo "build/assets/plispdemo.tic.dat is stale: run web/mkcart.py"; exit 1; }
+
+      - name: Build
+        run: |
+          source emsdk/emsdk_env.sh
+          mkdir -p build-web && cd build-web
+          emcmake cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TOUCH_INPUT=ON -DBUILD_EDITORS=ON \
+            -DBUILD_WITH_ALL=OFF -DBUILD_WITH_LUA=ON -DBUILD_WITH_PLISP=ON -DTIC80_TARGET=tic80plisp ..
+          cmake --build . --parallel
+
+      - name: Assemble the site
+        run: |
+          cp web/index.html site/index.html
+          cp build-web/bin/tic80plisp.js site/tic80.js
+          cp build-web/bin/tic80plisp.wasm site/tic80plisp.wasm
+          cp demos/plispdemo.clj site/plispdemo.clj
+          touch site/.nojekyll
+          ls -la site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
