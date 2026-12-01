@@ -1,0 +1,56 @@
+# The style this tree is written in. Where it differs from LLVM's defaults, the
+# code won, not the default: see openspec/changes/clang-format-adoption/design.md.
+BasedOnStyle: LLVM
+
+IndentWidth: 4
+ContinuationIndentWidth: 4
+
+# Long lines here are long on purpose; nothing wraps on width.
+ColumnLimit: 0
+
+BreakBeforeBraces: Allman
+
+# `u8* p`.
+PointerAlignment: Left
+
+# `if(x)`, `for(i = 0; ...)`: the keyword touches its parens.
+SpaceBeforeParens: Never
+
+# `case` one level in, and `case X: do(); break;` stays on one line.
+IndentCaseLabels: true
+AllowShortCaseLabelsOnASingleLine: true
+
+AllowShortFunctionsOnASingleLine: false
+AllowShortIfStatementsOnASingleLine: true
+AllowShortLoopsOnASingleLine: false
+
+# Include blocks are grouped by hand and stay that way.
+SortIncludes: false
+IncludeBlocks: Preserve
+
+# A run of #defines reads as a table; the columns say so, so they stay.
+AlignConsecutiveMacros: Consecutive
+
+# `#endif`, not `#    endif`.
+IndentPPDirectives: None
+
+AlignEscapedNewlines: Left
+AlignTrailingComments: true
+AlignAfterOpenBracket: true
+AlignOperands: true
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+
+SpacesBeforeTrailingComments: 1
+SpacesInCStyleCastParentheses: false
+SpacesInContainerLiterals: false
+SpacesInParentheses: false
+SpacesInAngles: false
+SpaceBeforeSquareBrackets: false
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeRangeBasedForLoopColon: true
+
+NamespaceIndentation: None
+EmptyLineBeforeAccessModifier: LogicalBlock
+KeepEmptyLinesAtTheStartOfBlocks: true
+ReflowComments: false
