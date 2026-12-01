@@ -134,6 +134,10 @@ if(BUILD_STATIC)
         target_link_libraries(tic80core PRIVATE gravity)
     endif()
 
+    if(BUILD_WITH_PLISP)
+        target_link_libraries(tic80core PRIVATE plisp)
+    endif()
+
     target_link_libraries(tic80core PRIVATE runtime)
     target_link_libraries(tic80core PUBLIC runtime)
 

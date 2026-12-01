@@ -88,6 +88,11 @@ extern tic_script EXPORT_SCRIPT(Forth);
 extern tic_script EXPORT_SCRIPT(Gravity);
 #endif
 
+#if defined(TIC_BUILD_WITH_PLISP)
+extern tic_script EXPORT_SCRIPT(Plisp);
+#endif
+
+
 #endif
 
 static const tic_script* Scripts[MAX_SUPPORTED_LANGS + 1] =
@@ -152,6 +157,11 @@ static const tic_script* Scripts[MAX_SUPPORTED_LANGS + 1] =
 #if defined(TIC_BUILD_WITH_GRAVITY)
         &EXPORT_SCRIPT(Gravity),
 #endif
+
+#if defined(TIC_BUILD_WITH_PLISP)
+        &EXPORT_SCRIPT(Plisp),
+#endif
+
 
 #endif
 
@@ -221,6 +231,11 @@ static struct LangRuntimeVersion LangRuntimeVersions[MAX_SUPPORTED_LANGS + 1] =
 #if defined(TIC_BUILD_WITH_GRAVITY)
         {"gravity", TIC_RUNTIME_VERSION_GRAVITY},
 #endif
+
+#if defined(TIC_BUILD_WITH_PLISP)
+        {"plisp", TIC_RUNTIME_VERSION_PLISP},
+#endif
+
 
 #endif
         {NULL, NULL},
