@@ -1,7 +1,7 @@
 # p'lisp on TIC-80
 
 [TIC-80](https://tic80.com) is a free, open fantasy computer for making and playing tiny games. This
-repository is TIC-80 with one more cart language: **p'lisp**, a Clojure for tiny places. Carts sit beside
+repository is TIC-80 with one more cart language: **[p'lisp](https://playplisp.com)**, a Clojure for tiny places. Carts sit beside
 TIC-80's Lua, Fennel and Janet carts and use the same editors, sprites, maps and sound.
 
 **Play the demo in your browser:** https://playplisp.github.io/plisp-tic80/
