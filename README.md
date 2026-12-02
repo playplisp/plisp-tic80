@@ -97,3 +97,7 @@ web page, and the Pages build. TIC-80's own CI workflows are left out of this re
 
 MIT, like TIC-80. TIC-80's copyright and license are in `LICENSE`; the p'lisp parts are MIT too
 (https://github.com/playplisp/plisp). Questions: hello@playplisp.com
+
+## Support p'lisp
+
+If p'lisp is useful to you, you can support it on Ko-fi: https://ko-fi.com/playplisp
