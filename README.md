@@ -9,6 +9,8 @@ TIC-80's Lua, Fennel and Janet carts and use the same editors, sprites, maps and
 Tap or click to start. The arrow keys (or the on-screen pad) move the ball, and Z (the A button) throws
 sparks. Press Esc, then F1, to read and change the cart's code. Ctrl+R runs it again.
 
+p'lisp also runs in Godot, Unity, Unreal, RetroArch and the browser: https://playplisp.com/engines
+
 ## A cart
 
 ```clojure
